@@ -218,6 +218,24 @@
       line-height: 1.4;
       color: var(--text);
     }
+    /* === PROJECT BUBBLES === */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      line-height: 1.5;
+    }
+    .project-card papertitle { display: block; margin-bottom: 4px; }
+    .project-card p { margin: 0; font-size: 15px; color: var(--muted); }
+
     @media (max-width: 600px) {
       .pub-row { flex-direction: column; }
       .pub-thumb { flex: none; width: 100%; max-width: 280px; }
@@ -298,6 +316,7 @@
     <div class="section">
       <heading>News</heading>
       <ul id="news" style="margin-top:8px;">
+        <li><i>[Dec 2026]</i>&nbsp; Presenting our paper <a target="_blank" href="https://arxiv.org/abs/2602.10182"><i>Signature-Kernel Based Evaluation Metrics for Robust Probabilistic and Tail-Event Forecasting</i></a> at NeurIPS 2026 in Sydney!</li>
         <li><i>[Oct 2026]</i>&nbsp; Our paper on signature-kernel metrics for tail-event forecasting was accepted at NeurIPS 2026, Sydney!</li>
         <li><i>[Sep 2026]</i>&nbsp; Started a Stars of Tomorrow research internship at Microsoft Research Asia (Machine Learning group, with Chang Xu), working on probabilistic multivariate time-series forecasting foundation models.</li>
         <li><i>[Jul 2026]</i>&nbsp; Presented our work at the <a target="_blank" href="https://icml-structured-fm-workshop.github.io/">ICML 2026 Workshop on Foundation Models for Structured Data</a> in Seoul.</li>
@@ -321,6 +340,31 @@
         length</strong>, such as <strong>SSMs</strong> and <strong>xLSTM</strong>, as efficient
         alternatives to quadratic-attention transformers for long-horizon time-series modelling.
       </p>
+    </div>
+
+    <!-- Ongoing Projects -->
+    <div class="section">
+      <heading>Ongoing Projects</heading>
+      <div class="project-grid">
+        <div class="project-card">
+          <papertitle>CopuAdapt</papertitle>
+          <p>Developing a learned attentional copula adapter for parameter-efficient fine-tuning of
+          channel-independent time-series foundation models, improving joint-distribution forecasting
+          while preserving marginal accuracy.</p>
+        </div>
+        <div class="project-card">
+          <papertitle>A Bayesian Learning View of Zero-Shot Forecasting with TSFMs</papertitle>
+          <p>Framing time-series foundation models, through Bayesian learning theory, as models fit to
+          a meta-prior, and using this view to derive an upper bound on zero-shot forecasting accuracy
+          that motivates synthetic data generation and informs architecture design.</p>
+        </div>
+        <div class="project-card">
+          <papertitle>An Efficient TSFM for Irregular Forecasting</papertitle>
+          <p>Designing a time-series foundation model that natively handles irregularly sampled time
+          series, scales linearly with both the number of variates and sequence length, and efficiently
+          produces samples and likelihoods from the conditional distribution via generative modelling.</p>
+        </div>
+      </div>
     </div>
 
     <!-- Publications -->
